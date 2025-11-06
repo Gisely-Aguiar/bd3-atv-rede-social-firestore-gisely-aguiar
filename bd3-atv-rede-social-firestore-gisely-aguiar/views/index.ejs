@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rede Social - Firebase</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔥 Rede Social Firebase</h1>
+        </div>
+        
+        <div class="posts-container">
+            <div id="posts">
+                <div class="empty-state">
+                    <div>⏳</div>
+                    <p>Carregando posts do Firebase...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÃO FLUTUANTE -->
+    <button class="floating-btn" id="openModal">+</button>
+
+    <!-- MODAL PARA CRIAR POST -->
+    <div class="modal" id="postModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Criar Novo Post</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="postForm">
+                <div class="form-group">
+                    <input type="text" id="usuario" class="form-input" placeholder="Seu nome" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="mensagem" class="form-input" placeholder="O que você está pensando?" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Publicar Post</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const socket = io();
+        
+        // Controle do Modal
+        const modal = $('#postModal');
+        const openBtn = $('#openModal');
+        const closeBtn = $('#closeModal');
+
+        openBtn.click(() => {
+            modal.addClass('active');
+        });
+
+        closeBtn.click(() => {
+            modal.removeClass('active');
+        });
+
+        // Fechar modal clicando fora
+        modal.click((e) => {
+            if (e.target === modal[0]) {
+                modal.removeClass('active');
+            }
+        });
+
+        // Carregar posts anteriores ao conectar
+        socket.emit('previousMessage');
+        
+        // Receber posts anteriores
+        socket.on('previousMessage', (posts) => {
+            const postsContainer = $('#posts');
+            postsContainer.empty();
+            
+            if (posts.length === 0) {
+                postsContainer.html(`
+                    <div class="empty-state">
+                        <div>📝</div>
+                        <p>Nenhum post ainda. Seja o primeiro a compartilhar algo!</p>
+                    </div>
+                `);
+                return;
+            }
+            
+            posts.forEach(post => {
+                const postElement = createPostElement(post);
+                postsContainer.append(postElement);
+            });
+            
+            console.log('✅ Posts carregados:', posts.length);
+        });
+        
+        // Receber novo post em tempo real
+        socket.on('receivedMessage', (post) => {
+            const postsContainer = $('#posts');
+            const emptyState = postsContainer.find('.empty-state');
+            
+            if (emptyState.length > 0) {
+                emptyState.remove();
+            }
+            
+            const postElement = createPostElement(post);
+            postsContainer.append(postElement);
+            
+            // Efeito visual para novo post
+            postElement.css({opacity: 0}).animate({opacity: 1}, 500);
+        });
+        
+        // Enviar novo post
+        $('#postForm').submit(function(e) {
+            e.preventDefault();
+            
+            const usuario = $('#usuario').val();
+            const mensagem = $('#mensagem').val();
+            
+            if(usuario && mensagem) {
+                socket.emit('sendMessage', {
+                    usuario: usuario,
+                    mensagem: mensagem
+                });
+                
+                // Limpar e fechar modal
+                $('#mensagem').val('');
+                $('#usuario').val('');
+                modal.removeClass('active');
+            }
+        });
+        
+        function createPostElement(post) {
+            const timestamp = new Date(post.timestamp);
+            const timeString = timestamp.toLocaleString('pt-BR');
+            
+            return `
+                <div class="post">
+                    <div class="post-header">
+                        <div class="post-user">${post.usuario}</div>
+                        <div class="post-time">${timeString}</div>
+                    </div>
+                    <div class="post-content">${post.mensagem}</div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

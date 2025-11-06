@@ -1,0 +1,433 @@
+/* === BASE GERAL === */
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap');
+
+:root {
+    --bg-dark: #0d0d0d;
+    --bg-card: #1a1a1a;
+    --accent: #ff6600;
+    --accent-hover: #ff8533;
+    --text-light: #f5f5f5;
+    --text-muted: #bbbbbb;
+    --border-radius: 16px;
+}
+
+/* === RESET E BASE === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-dark);
+    font-family: 'Ubuntu', sans-serif;
+    color: var(--text-light);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* === CONTAINER PRINCIPAL === */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* === HEADER === */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: 3rem;
+    letter-spacing: 1.5px;
+    margin-top: 40px;
+    color: #ff6600;
+    text-shadow: 0 0 10px rgba(255, 102, 0, 0.6),
+                 0 0 20px rgba(255, 102, 0, 0.4),
+                 0 0 30px rgba(255, 102, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+h1:hover {
+    transform: scale(1.03);
+    color: #ff8c1a;
+    text-shadow: 0 0 15px rgba(255, 102, 0, 0.8),
+                 0 0 25px rgba(255, 102, 0, 0.5),
+                 0 0 35px rgba(255, 102, 0, 0.3);
+}
+
+/* === FEED DE POSTS COM SCROLL === */
+.posts-container {
+    background: linear-gradient(145deg, #161616, #0f0f0f);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 102, 0, 0.15);
+    backdrop-filter: blur(4px);
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* Container interno para os posts */
+#posts {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* === BOTÃO FLUTUANTE === */
+.floating-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--accent), #ff8c1a);
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(255, 102, 0, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.floating-btn:hover {
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 12px 30px rgba(255, 102, 0, 0.6);
+}
+
+.floating-btn:active {
+    transform: scale(0.95);
+}
+
+/* === MODAL === */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #161616, #0f0f0f);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(255, 102, 0, 0.3);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    animation: slideUp 0.3s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 102, 0, 0.2);
+}
+
+.modal-header h3 {
+    color: var(--accent);
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: var(--accent);
+}
+
+/* Form dentro do modal */
+.modal .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.modal .form-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: var(--text-light);
+    font-size: 1rem;
+    font-family: 'Ubuntu', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.modal .form-input::placeholder {
+    color: var(--text-muted);
+}
+
+.modal .form-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(255, 102, 0, 0.5);
+}
+
+.modal textarea.form-input {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.modal .btn-primary {
+    background: linear-gradient(90deg, var(--accent), #ff8c1a);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 28px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #fff;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    font-family: 'Ubuntu', sans-serif;
+    width: 100%;
+}
+
+.modal .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(255, 102, 0, 0.6);
+}
+
+/* === POSTS INDIVIDUAIS === */
+.post {
+    background: linear-gradient(145deg, #1c1c1c, #161616);
+    padding: 20px;
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: all 0.25s ease;
+}
+
+.post:hover {
+    transform: translateX(6px);
+    background: linear-gradient(145deg, #222, #1a1a1a);
+    box-shadow: 0 6px 15px rgba(255, 102, 0, 0.1);
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.post-user {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.post-time {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.post-content {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+/* === ESTADO VAZIO === */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.empty-state div {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+/* === ANIMAÇÕES === */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* === SCROLLBAR PERSONALIZADA === */
+.posts-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.posts-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.posts-container::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+.posts-container::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-hover);
+}
+
+/* === SCROLLBAR PERSONALIZADA - ESTILO PREMIUM === */
+
+/* Para Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--bg-dark);
+}
+
+/* Para Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    width: 14px;
+}
+
+::-webkit-scrollbar-track {
+    background: linear-gradient(180deg, #0a0a0a, #1a1a1a);
+    border-left: 1px solid rgba(255, 102, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--accent), #ff8c1a, var(--accent));
+    border-radius: 8px;
+    border: 3px solid var(--bg-dark);
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--accent-hover), #ffb366, var(--accent-hover));
+    box-shadow: 
+        inset 0 0 6px rgba(0, 0, 0, 0.3),
+        0 0 10px rgba(255, 102, 0, 0.4);
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(180deg, #e55a00, #ff8c1a, #e55a00);
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--bg-dark);
+}
+
+/* Scrollbar com efeito de brilho */
+::-webkit-scrollbar-thumb {
+    position: relative;
+}
+
+::-webkit-scrollbar-thumb::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover::after {
+    opacity: 1;
+}
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+        margin-top: 20px;
+    }
+    
+    .posts-container {
+        padding: 20px;
+        max-height: 65vh;
+    }
+    
+    .floating-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+    }
+    
+    .modal-content {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    .post-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .posts-container {
+        padding: 15px;
+    }
+    
+    .post {
+        padding: 15px;
+    }
+    
+    .floating-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+}
